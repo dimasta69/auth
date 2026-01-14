@@ -1,0 +1,5 @@
+env: "local"
+grpc: 
+    port: 8000
+storage_path:  "./storage/sql.db"
+token_ttl: 10h

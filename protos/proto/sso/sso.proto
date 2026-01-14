@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "dolgopolov.sso.v1;ssov1";
+
+service Auth {
+    rpc Register (RegisterRequest) returns (RegisterResponse);
+    rpc Login (LoginRequest) returns (LoginResponse);
+}
+
+message RegisterRequest{
+    string Email = 1;
+    string Password = 2;
+} 
+
+message RegisterResponse{
+    int64 UserId = 1;
+}
+
+message LoginRequest{
+    string Email = 1;
+    string Password = 2;
+    int64 app_id = 3;
+}
+
+message LoginResponse{
+    string Token = 1;
+}
+
+
+
